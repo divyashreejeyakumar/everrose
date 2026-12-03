@@ -171,7 +171,7 @@ canvas {
 <div class="ambient-glow"></div>
 
 <div class="letter-panel">
-  <h1 class="letter-heading">My dearest,</h1>
+  <h1 class="letter-heading">my clouds,</h1>
   <div id="letter-text"></div>
   <div class="letter-signature" id="signature">with love ♡</div>
 </div>
@@ -975,9 +975,10 @@ function frameLoop(now) {
   gl.uniform1f(U.uT,t);
   gl.uniform1f(U.uAsp,asp);
 
+  // Reduced flower size to prevent zooming.
   gl.uniform1f(
     U.uF,
-    Math.min(6/2.0,6*asp/1.8)
+    Math.min(6/2.0,6*asp/1.8)*0.72
   );
 
   gl.uniform1f(
@@ -987,8 +988,8 @@ function frameLoop(now) {
 
   gl.uniform1f(U.uHair,1.0+.45*Math.sin(t*.55));
 
-  // Move the flower garden left to make room for the letter.
-  gl.uniform1f(U.uShift,W>700?-.32:0);
+  // Slightly adjusted left position for the letter.
+  gl.uniform1f(U.uShift,W>700?-.22:0);
 
   gl.disable(gl.BLEND);
   gl.depthMask(true);
