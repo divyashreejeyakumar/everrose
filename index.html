@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EverRose 🌹</title>
+<title>EverRose 4.0 🌹</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -17,242 +17,69 @@
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 40%, #292044 0%, #11101f 50%, #070914 100%);
+    radial-gradient(ellipse at 50% 35%, #30213e 0%, #171526 48%, #080a16 100%);
   color: white;
-  font-family: 'Cormorant Garamond', serif;
 }
 
-.scene {
-  min-height: 100vh;
+#scene {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  min-height: 650px;
   overflow: hidden;
-  perspective: 1000px;
-  padding: 45px 15px;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .glow {
   position: absolute;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, #873c7040, transparent 70%);
-  filter: blur(25px);
+  width: 650px;
+  height: 650px;
+  left: 50%;
+  top: 25%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #9c3b7130, transparent 70%);
   pointer-events: none;
 }
 
-.garden {
-  position: relative;
-  width: min(850px, 100%);
-  height: 470px;
-  transform-style: preserve-3d;
-  transform:
-    rotateX(calc(var(--my, 0) * -3deg))
-    rotateY(calc(var(--mx, 0) * 5deg));
-  transition: transform .25s ease-out;
-}
-
-.flower {
-  position: absolute;
-  width: 150px;
-  height: 290px;
-  transform:
-    translate(-50%, 0)
-    scale(var(--scale));
-  transform-origin: 50% 100%;
-  animation: appear 2s ease both;
-  animation-delay: var(--delay);
-  filter: drop-shadow(0 10px 15px #0007);
-}
-
-.flower .head {
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  left: 0;
-  top: 0;
-  transform: scale(0);
-  transform-origin: center bottom;
-  animation: bloom 2s cubic-bezier(.2,.8,.2,1) forwards;
-  animation-delay: calc(var(--delay) + .5s);
-}
-
-.petal {
-  position: absolute;
-  width: var(--w);
-  height: var(--h);
-  left: 50%;
-  top: 50%;
-  transform-origin: 50% 85%;
-  border-radius: 50% 50% 44% 44%;
-  background:
-    radial-gradient(ellipse at 35% 25%,
-      var(--light), var(--color) 55%, var(--dark));
-  box-shadow:
-    inset 3px 4px 8px #ffffff24,
-    inset -4px -5px 10px #26001355,
-    0 2px 5px #0004;
-  transform:
-    translate(-50%, -85%)
-    rotate(var(--angle))
-    translateY(var(--distance))
-    rotate(var(--tilt));
-}
-
-.petal::after {
-  content: "";
-  position: absolute;
-  inset: 8% 18% 20%;
-  border-radius: 50%;
-  background: linear-gradient(120deg, #ffffff25, transparent 55%);
-}
-
-.center {
-  position: absolute;
-  width: 29px;
-  height: 29px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 30%, #ffb0a0, #a81736 65%, #4b061d);
-  box-shadow: 0 0 15px #ff476a66;
-  z-index: 10;
-}
-
-.stem {
-  position: absolute;
-  width: 5px;
-  height: 165px;
-  top: 120px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 10px;
-  background: linear-gradient(90deg, #183d2c, #58956b, #173626);
-  transform-origin: top;
-}
-
-.leaf {
-  position: absolute;
-  width: 48px;
-  height: 22px;
-  top: 205px;
-  left: 50%;
-  background: linear-gradient(130deg, #75a779, #17462f 75%);
-  border-radius: 100% 0 100% 0;
-  box-shadow: inset 2px 2px 4px #ffffff30;
-}
-
-.leaf.left {
-  transform: translateX(-85%) rotate(20deg);
-}
-
-.leaf.right {
-  top: 235px;
-  transform: translateX(-5%) rotate(160deg);
-}
-
-.flower:nth-child(1) {
-  left: 50%;
-  top: 15px;
-  --scale: 1.12;
-  --delay: .1s;
-  z-index: 5;
-}
-
-.flower:nth-child(2) {
-  left: 24%;
-  top: 115px;
-  --scale: .78;
-  --delay: .7s;
-  z-index: 3;
-}
-
-.flower:nth-child(3) {
-  left: 76%;
-  top: 115px;
-  --scale: .8;
-  --delay: 1.2s;
-  z-index: 3;
-}
-
-.flower:nth-child(4) {
-  left: 7%;
-  top: 205px;
-  --scale: .58;
-  --delay: 1.7s;
-  z-index: 2;
-}
-
-.flower:nth-child(5) {
-  left: 93%;
-  top: 205px;
-  --scale: .58;
-  --delay: 2.1s;
-  z-index: 2;
-}
-
-.flower:nth-child(6) {
-  left: 38%;
-  top: 225px;
-  --scale: .57;
-  --delay: 2.5s;
-  z-index: 4;
-}
-
-.flower:nth-child(7) {
-  left: 63%;
-  top: 225px;
-  --scale: .57;
-  --delay: 2.9s;
-  z-index: 4;
-}
-
-@keyframes bloom {
-  0% { transform: scale(.05) rotate(-25deg); }
-  65% { transform: scale(1.13) rotate(5deg); }
-  100% { transform: scale(1) rotate(0); }
-}
-
-@keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 .letter {
-  position: relative;
-  z-index: 20;
-  max-width: 620px;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%) translateY(20px);
+  width: min(90%, 650px);
   text-align: center;
-  margin-top: -5px;
-  padding: 20px;
   opacity: 0;
-  transform: translateY(15px);
-  transition: opacity 2s ease, transform 2s ease;
+  transition: opacity 2.5s ease, transform 2.5s ease;
+  pointer-events: none;
 }
 
 .letter.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateX(-50%) translateY(0);
 }
 
 .letter p {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(25px, 4vw, 38px);
-  line-height: 1.5;
-  color: #f5d8e8;
-  margin-bottom: 14px;
+  font-size: clamp(22px, 3.3vw, 34px);
+  line-height: 1.35;
+  color: #f4d9e8;
+  margin: 0 0 10px;
   opacity: 0;
   clip-path: inset(0 100% 0 0);
 }
 
 .letter.visible p {
-  animation: handwriting 4s ease forwards;
+  animation: write 4s ease forwards;
 }
 
 .letter.visible p:nth-child(2) {
@@ -261,10 +88,10 @@ body {
 
 .letter.visible p:nth-child(3) {
   animation-delay: 8s;
-  color: #f3a8c9;
+  color: #f5a9ca;
 }
 
-@keyframes handwriting {
+@keyframes write {
   0% {
     opacity: 0;
     clip-path: inset(0 100% 0 0);
@@ -276,58 +103,25 @@ body {
   }
 }
 
-.firefly {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #ffe4a1;
-  border-radius: 50%;
-  box-shadow: 0 0 10px 3px #ffc96c88;
-  animation: float 7s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes float {
-  from {
-    transform: translate(0, 0);
-    opacity: .2;
-  }
-  to {
-    transform: translate(35px, -75px);
-    opacity: 1;
-  }
-}
-
-.ground {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 95px;
-  background: linear-gradient(transparent, #0b1719aa);
-  pointer-events: none;
-}
-
-@media(max-width: 600px) {
-  .garden {
-    transform: scale(.78);
-    transform-origin: center center;
-    margin: -25px 0;
+@media (max-width: 600px) {
+  #scene {
+    min-height: 700px;
   }
 
   .letter {
-    margin-top: -10px;
+    bottom: 3%;
+  }
+
+  .letter p {
+    font-size: 25px;
   }
 }
 </style>
 </head>
 
 <body>
-
-<div class="scene" id="scene">
+<div id="scene">
   <div class="glow"></div>
-  <div class="garden" id="garden"></div>
-  <div class="ground"></div>
 
   <div class="letter" id="letter">
     <p>
@@ -346,129 +140,555 @@ body {
   </div>
 </div>
 
-<script>
-const garden = document.getElementById("garden");
-const scene = document.getElementById("scene");
-const letter = document.getElementById("letter");
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const colors = [
-  ["#f85c78", "#b70e3d", "#5b0828"],
-  ["#ff8197", "#d52c57", "#760b35"],
-  ["#e75b83", "#a70e42", "#4c0927"],
-  ["#ff9ba7", "#d43d62", "#760c36"],
-  ["#f75c72", "#a80c36", "#4b071e"],
-  ["#ff789c", "#c51b53", "#62092c"],
-  ["#f66a83", "#ad1742", "#510722"]
-];
+// --------------------------------
+// BASIC SCENE
+// --------------------------------
 
-function createRose(index) {
-  const flower = document.createElement("div");
-  flower.className = "flower";
+const container = document.getElementById('scene');
+const letter = document.getElementById('letter');
 
-  const head = document.createElement("div");
-  head.className = "head";
+const scene = new THREE.Scene();
 
-  const stem = document.createElement("div");
-  stem.className = "stem";
+const camera = new THREE.PerspectiveCamera(
+  38,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
+);
 
-  const leaf1 = document.createElement("div");
-  leaf1.className = "leaf left";
+camera.position.set(0, 3.4, 10.8);
+camera.lookAt(0, 1.5, 0);
 
-  const leaf2 = document.createElement("div");
-  leaf2.className = "leaf right";
-
-  const [light, color, dark] = colors[index];
-
-  // Outer petals
-  for (let i = 0; i < 9; i++) {
-    addPetal(head, i, 9, 64, 45, 68, light, color, dark);
-  }
-
-  // Middle petals
-  for (let i = 0; i < 7; i++) {
-    addPetal(head, i, 7, 49, 38, 48, light, color, dark);
-  }
-
-  // Inner petals
-  for (let i = 0; i < 6; i++) {
-    addPetal(head, i, 6, 35, 31, 29, light, color, dark);
-  }
-
-  // Tiny curled centre petals
-  for (let i = 0; i < 4; i++) {
-    addPetal(head, i, 4, 22, 23, 12, "#ffb1aa", color, dark);
-  }
-
-  const center = document.createElement("div");
-  center.className = "center";
-
-  head.appendChild(center);
-  flower.append(stem, leaf1, leaf2, head);
-  garden.appendChild(flower);
-}
-
-function addPetal(parent, i, count, width, height, distance, light, color, dark) {
-  const petal = document.createElement("div");
-  petal.className = "petal";
-
-  const angle = (360 / count) * i;
-  const tilt = (i % 2 === 0) ? -8 : 8;
-
-  petal.style.setProperty("--w", width + "px");
-  petal.style.setProperty("--h", height + "px");
-  petal.style.setProperty("--angle", angle + "deg");
-  petal.style.setProperty("--tilt", tilt + "deg");
-  petal.style.setProperty("--distance", distance + "px");
-  petal.style.setProperty("--light", light);
-  petal.style.setProperty("--color", color);
-  petal.style.setProperty("--dark", dark);
-
-  parent.appendChild(petal);
-}
-
-// Create seven roses
-for (let i = 0; i < 7; i++) {
-  createRose(i);
-}
-
-// Cursor movement
-scene.addEventListener("mousemove", (event) => {
-  const x = (event.clientX / window.innerWidth - .5) * 2;
-  const y = (event.clientY / window.innerHeight - .5) * 2;
-
-  garden.style.setProperty("--mx", x);
-  garden.style.setProperty("--my", y);
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true
 });
 
-// Touch movement
-scene.addEventListener("touchmove", (event) => {
-  const touch = event.touches[0];
-  const x = (touch.clientX / window.innerWidth - .5) * 2;
-  const y = (touch.clientY / window.innerHeight - .5) * 2;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
 
-  garden.style.setProperty("--mx", x);
-  garden.style.setProperty("--my", y);
-}, { passive: true });
+container.appendChild(renderer.domElement);
 
-// Golden fireflies
-for (let i = 0; i < 45; i++) {
-  const fly = document.createElement("div");
-  fly.className = "firefly";
+// --------------------------------
+// LIGHTING
+// --------------------------------
 
-  fly.style.left = Math.random() * 100 + "%";
-  fly.style.top = Math.random() * 100 + "%";
-  fly.style.animationDelay = Math.random() * 7 + "s";
-  fly.style.animationDuration = (4 + Math.random() * 6) + "s";
-  fly.style.opacity = Math.random();
+scene.add(new THREE.AmbientLight(0xffc8d6, 0.75));
 
-  scene.appendChild(fly);
+const moonLight = new THREE.DirectionalLight(0xffe5df, 2.2);
+moonLight.position.set(-4, 7, 5);
+scene.add(moonLight);
+
+const pinkLight = new THREE.PointLight(0xb34b83, 35, 13);
+pinkLight.position.set(0, 3, 3);
+scene.add(pinkLight);
+
+const goldLight = new THREE.PointLight(0xffbd79, 16, 10);
+goldLight.position.set(4, 2, -2);
+scene.add(goldLight);
+
+// --------------------------------
+// GARDEN
+// --------------------------------
+
+const garden = new THREE.Group();
+scene.add(garden);
+
+const flowers = [];
+
+const roseColors = [
+  0x9e1234,
+  0xb91840,
+  0x85102d,
+  0xc52d50,
+  0x9d1638,
+  0xb51d46,
+  0x86102e
+];
+
+// Curved petal surface.
+// u = width, v = length.
+
+function createPetalGeometry(width, length, depth) {
+  const geometry = new THREE.BufferGeometry();
+
+  const vertices = [];
+  const indices = [];
+  const uSegments = 14;
+  const vSegments = 20;
+
+  for (let j = 0; j <= vSegments; j++) {
+    const v = j / vSegments;
+
+    for (let i = 0; i <= uSegments; i++) {
+      const u = (i / uSegments) * 2 - 1;
+
+      const shape = Math.pow(Math.sin(Math.PI * v), 0.7);
+      const w = u * width * shape;
+
+      // Natural cupped shape and curled edges
+      const cup = (1 - u * u) * depth;
+      const edgeCurl =
+        Math.pow(Math.abs(u), 3) *
+        Math.sin(v * Math.PI) * depth * 0.8;
+
+      const y = v * length;
+      const z =
+        Math.sin(v * Math.PI) * depth * 0.65 +
+        cup * Math.sin(v * Math.PI) +
+        edgeCurl;
+
+      vertices.push(w, y, z);
+    }
+  }
+
+  for (let j = 0; j < vSegments; j++) {
+    for (let i = 0; i < uSegments; i++) {
+      const a = j * (uSegments + 1) + i;
+      const b = a + uSegments + 1;
+
+      indices.push(a, b, a + 1);
+      indices.push(b, b + 1, a + 1);
+    }
+  }
+
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(vertices, 3)
+  );
+
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  return geometry;
 }
 
-// Reveal letter after the roses bloom
-setTimeout(() => {
-  letter.classList.add("visible");
-}, 5500);
-</script>
+// --------------------------------
+// ROSE PETALS
+// --------------------------------
 
+function addPetal(
+  head,
+  angle,
+  width,
+  length,
+  distance,
+  tilt,
+  material,
+  delay
+) {
+  const pivot = new THREE.Group();
+
+  pivot.rotation.y = angle;
+  pivot.rotation.x = tilt;
+  pivot.position.set(
+    Math.sin(angle) * distance,
+    0,
+    Math.cos(angle) * distance
+  );
+
+  const mesh = new THREE.Mesh(
+    createPetalGeometry(width, length, width * 0.65),
+    material
+  );
+
+  mesh.material.side = THREE.DoubleSide;
+  mesh.castShadow = true;
+
+  // Grow each petal during the bloom
+  mesh.scale.set(0.001, 0.001, 0.001);
+
+  pivot.add(mesh);
+  head.add(pivot);
+
+  pivot.userData.bloomDelay = delay;
+  pivot.userData.bloomStarted = false;
+  pivot.userData.mesh = mesh;
+
+  return pivot;
+}
+
+// --------------------------------
+// CREATE ONE ROSE
+// --------------------------------
+
+function createRose(color, x, z, scale, bloomDelay) {
+  const rose = new THREE.Group();
+
+  rose.position.set(x, 0, z);
+  rose.scale.setScalar(scale);
+
+  garden.add(rose);
+
+  // Curved stem
+  const stemCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0, 0),
+    new THREE.Vector3(0.04, 0.45, 0.02),
+    new THREE.Vector3(-0.04, 1.0, 0),
+    new THREE.Vector3(0, 1.5, 0)
+  ]);
+
+  const stemGeometry = new THREE.TubeGeometry(
+    stemCurve, 24, 0.035, 8, false
+  );
+
+  const stemMaterial = new THREE.MeshStandardMaterial({
+    color: 0x28543a,
+    roughness: 0.8
+  });
+
+  const stem = new THREE.Mesh(stemGeometry, stemMaterial);
+  rose.add(stem);
+
+  // Leaves
+  const leafMaterial = new THREE.MeshStandardMaterial({
+    color: 0x39754b,
+    roughness: 0.68,
+    side: THREE.DoubleSide
+  });
+
+  const leafGeometry = createPetalGeometry(0.17, 0.65, 0.13);
+
+  function addLeaf(y, angle, flip = false) {
+    const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+
+    leaf.position.set(0, y, 0);
+    leaf.rotation.y = angle;
+    leaf.rotation.x = flip ? -0.65 : 0.65;
+    leaf.rotation.z = flip ? -0.45 : 0.45;
+
+    leaf.scale.setScalar(0.9);
+    rose.add(leaf);
+  }
+
+  addLeaf(0.5, 0.7);
+  addLeaf(0.95, 3.7, true);
+
+  // Small thorns
+  const thornGeometry = new THREE.ConeGeometry(0.035, 0.13, 6);
+  const thornMaterial = new THREE.MeshStandardMaterial({
+    color: 0x416744
+  });
+
+  for (let i = 0; i < 3; i++) {
+    const thorn = new THREE.Mesh(thornGeometry, thornMaterial);
+    thorn.position.set(0.035, 0.35 + i * 0.35, 0);
+    thorn.rotation.z = -1.2;
+    rose.add(thorn);
+  }
+
+  // Bloom centre
+  const head = new THREE.Group();
+  head.position.y = 1.48;
+  rose.add(head);
+
+  // Rich, layered petal materials
+  const petalMaterial = new THREE.MeshPhysicalMaterial({
+    color: color,
+    roughness: 0.43,
+    metalness: 0.02,
+    clearcoat: 0.3,
+    clearcoatRoughness: 0.45,
+    sheen: 0.7,
+    sheenRoughness: 0.5,
+    side: THREE.DoubleSide
+  });
+
+  const innerMaterial = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(color).multiplyScalar(1.3),
+    roughness: 0.38,
+    clearcoat: 0.35,
+    sheen: 0.8,
+    side: THREE.DoubleSide
+  });
+
+  const outerMaterial = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(color).multiplyScalar(0.78),
+    roughness: 0.5,
+    clearcoat: 0.2,
+    sheen: 0.5,
+    side: THREE.DoubleSide
+  });
+
+  const petals = [];
+
+  // Outer petals: broad and gently open
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2;
+
+    petals.push(addPetal(
+      head, angle,
+      0.31, 0.95, 0.08,
+      0.95, outerMaterial,
+      bloomDelay + i * 0.08
+    ));
+  }
+
+  // Middle petals: overlapping inward
+  for (let i = 0; i < 9; i++) {
+    const angle = (i / 9) * Math.PI * 2 + 0.2;
+
+    petals.push(addPetal(
+      head, angle,
+      0.27, 0.78, 0.035,
+      0.58, petalMaterial,
+      bloomDelay + 0.7 + i * 0.07
+    ));
+  }
+
+  // Inner petals: tighter and more upright
+  for (let i = 0; i < 7; i++) {
+    const angle = (i / 7) * Math.PI * 2 + 0.4;
+
+    petals.push(addPetal(
+      head, angle,
+      0.22, 0.62, 0.015,
+      0.3, innerMaterial,
+      bloomDelay + 1.3 + i * 0.08
+    ));
+  }
+
+  // Curled central petals
+  for (let i = 0; i < 5; i++) {
+    const angle = (i / 5) * Math.PI * 2;
+
+    petals.push(addPetal(
+      head, angle,
+      0.15, 0.43, 0,
+      0.12, innerMaterial,
+      bloomDelay + 1.8 + i * 0.09
+    ));
+  }
+
+  // Rose centre
+  const centre = new THREE.Mesh(
+    new THREE.SphereGeometry(0.105, 20, 16),
+    new THREE.MeshStandardMaterial({
+      color: 0x72102b,
+      roughness: 0.5
+    })
+  );
+
+  centre.position.y = 0.12;
+  head.add(centre);
+
+  // Tiny golden pollen details
+  const pollenMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffc46e,
+    emissive: 0x8d4816,
+    emissiveIntensity: 0.5
+  });
+
+  for (let i = 0; i < 12; i++) {
+    const angle = i / 12 * Math.PI * 2;
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.012, 6, 6),
+      pollenMaterial
+    );
+
+    dot.position.set(
+      Math.cos(angle) * 0.09,
+      0.13 + Math.sin(i * 2) * 0.025,
+      Math.sin(angle) * 0.09
+    );
+
+    head.add(dot);
+  }
+
+  flowers.push({
+    rose,
+    head,
+    petals,
+    bloomDelay,
+    originalY: yPosition(x, z),
+    phase: Math.random() * Math.PI * 2
+  });
+}
+
+function yPosition(x, z) {
+  return 0;
+}
+
+// --------------------------------
+// SEVEN ROSES
+// --------------------------------
+
+createRose(roseColors[0], 0, 0, 1.12, 0);
+
+createRose(roseColors[1], -2.05, -0.35, 0.78, 0.65);
+createRose(roseColors[2], 2.05, -0.35, 0.82, 1.2);
+
+createRose(roseColors[3], -3.35, 0.55, 0.58, 1.75);
+createRose(roseColors[4], 3.35, 0.55, 0.6, 2.1);
+
+createRose(roseColors[5], -1.25, 1.15, 0.63, 2.5);
+createRose(roseColors[6], 1.25, 1.15, 0.63, 2.9);
+
+// --------------------------------
+// GROUND
+// --------------------------------
+
+const groundGeometry = new THREE.CircleGeometry(5.5, 64);
+
+const groundMaterial = new THREE.MeshStandardMaterial({
+  color: 0x101a19,
+  roughness: 1,
+  transparent: true,
+  opacity: 0.7
+});
+
+const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.06;
+garden.add(ground);
+
+// --------------------------------
+// GOLDEN FIREFLIES
+// --------------------------------
+
+const fireflies = [];
+
+const fireflyMaterial = new THREE.MeshBasicMaterial({
+  color: 0xffd58c
+});
+
+for (let i = 0; i < 45; i++) {
+  const fly = new THREE.Mesh(
+    new THREE.SphereGeometry(0.018 + Math.random() * 0.018, 8, 8),
+    fireflyMaterial
+  );
+
+  fly.position.set(
+    (Math.random() - 0.5) * 10,
+    Math.random() * 4,
+    (Math.random() - 0.5) * 5
+  );
+
+  scene.add(fly);
+
+  fireflies.push({
+    mesh: fly,
+    startY: fly.position.y,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.5 + Math.random()
+  });
+}
+
+// --------------------------------
+// CURSOR MOVEMENT
+// --------------------------------
+
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+
+window.addEventListener('mousemove', (event) => {
+  targetX = (event.clientX / window.innerWidth - 0.5) * 2;
+  targetY = (event.clientY / window.innerHeight - 0.5) * 2;
+});
+
+window.addEventListener('touchmove', (event) => {
+  const touch = event.touches[0];
+
+  targetX = (touch.clientX / window.innerWidth - 0.5) * 2;
+  targetY = (touch.clientY / window.innerHeight - 0.5) * 2;
+}, { passive: true });
+
+// --------------------------------
+// ANIMATION
+// --------------------------------
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const time = clock.getElapsedTime();
+
+  // Smooth cursor tracking
+  mouseX += (targetX - mouseX) * 0.035;
+  mouseY += (targetY - mouseY) * 0.035;
+
+  garden.rotation.y = mouseX * 0.12;
+  garden.rotation.x = -mouseY * 0.045;
+
+  // Gentle natural flower movement
+  flowers.forEach((flower) => {
+    const { rose, head, petals, bloomDelay, phase } = flower;
+
+    rose.rotation.z =
+      Math.sin(time * 0.7 + phase) * 0.018;
+
+    rose.rotation.y =
+      Math.sin(time * 0.45 + phase) * 0.025;
+
+    head.rotation.z =
+      Math.sin(time * 0.8 + phase) * 0.025;
+
+    // Bloom petals individually
+    petals.forEach((pivot) => {
+      const mesh = pivot.userData.mesh;
+      const start = pivot.userData.bloomDelay + 0.4;
+
+      const progress = THREE.MathUtils.clamp(
+        (time - start) / 1.7,
+        0,
+        1
+      );
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const size = Math.max(0.001, eased);
+
+      mesh.scale.set(size, size, size);
+    });
+  });
+
+  // Floating fireflies
+  fireflies.forEach((fly) => {
+    const { mesh, startY, phase, speed } = fly;
+
+    mesh.position.y =
+      startY + Math.sin(time * speed + phase) * 0.25;
+
+    mesh.position.x += Math.sin(time * 0.3 + phase) * 0.0008;
+
+    const glow = 0.5 + 0.5 * Math.sin(time * 2 + phase);
+    mesh.scale.setScalar(0.6 + glow * 0.8);
+  });
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// --------------------------------
+// LETTER REVEAL
+// --------------------------------
+
+setTimeout(() => {
+  letter.classList.add('visible');
+}, 6500);
+
+// --------------------------------
+// RESPONSIVE RESIZE
+// --------------------------------
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+</script>
 </body>
 </html>
