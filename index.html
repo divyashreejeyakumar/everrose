@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EverRose ♡</title>
+<title>EverRose 🌹</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -16,72 +16,238 @@
 }
 
 body {
-  overflow: hidden;
-  background: #08091d;
-  color: white;
-}
-
-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-}
-
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+  min-height: 100vh;
+  overflow-x: hidden;
   background:
-    radial-gradient(ellipse at 50% 40%, #382252, transparent 48%),
-    radial-gradient(ellipse at 15% 80%, #182044, transparent 55%),
-    linear-gradient(145deg, #08091d, #100b27, #08091d);
+    radial-gradient(ellipse at 50% 40%, #292044 0%, #11101f 50%, #070914 100%);
+  color: white;
+  font-family: 'Cormorant Garamond', serif;
 }
 
-.hint {
-  position: fixed;
-  top: 25px;
-  width: 100%;
-  text-align: center;
-  color: #b9a4d5;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 12px;
-  letter-spacing: 5px;
+.scene {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1000px;
+  padding: 45px 15px;
+}
+
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #873c7040, transparent 70%);
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+.garden {
+  position: relative;
+  width: min(850px, 100%);
+  height: 470px;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(var(--my, 0) * -3deg))
+    rotateY(calc(var(--mx, 0) * 5deg));
+  transition: transform .25s ease-out;
+}
+
+.flower {
+  position: absolute;
+  width: 150px;
+  height: 290px;
+  transform:
+    translate(-50%, 0)
+    scale(var(--scale));
+  transform-origin: 50% 100%;
+  animation: appear 2s ease both;
+  animation-delay: var(--delay);
+  filter: drop-shadow(0 10px 15px #0007);
+}
+
+.flower .head {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  left: 0;
+  top: 0;
+  transform: scale(0);
+  transform-origin: center bottom;
+  animation: bloom 2s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay: calc(var(--delay) + .5s);
+}
+
+.petal {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: 50%;
+  top: 50%;
+  transform-origin: 50% 85%;
+  border-radius: 50% 50% 44% 44%;
+  background:
+    radial-gradient(ellipse at 35% 25%,
+      var(--light), var(--color) 55%, var(--dark));
+  box-shadow:
+    inset 3px 4px 8px #ffffff24,
+    inset -4px -5px 10px #26001355,
+    0 2px 5px #0004;
+  transform:
+    translate(-50%, -85%)
+    rotate(var(--angle))
+    translateY(var(--distance))
+    rotate(var(--tilt));
+}
+
+.petal::after {
+  content: "";
+  position: absolute;
+  inset: 8% 18% 20%;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #ffffff25, transparent 55%);
+}
+
+.center {
+  position: absolute;
+  width: 29px;
+  height: 29px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #ffb0a0, #a81736 65%, #4b061d);
+  box-shadow: 0 0 15px #ff476a66;
+  z-index: 10;
+}
+
+.stem {
+  position: absolute;
+  width: 5px;
+  height: 165px;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: linear-gradient(90deg, #183d2c, #58956b, #173626);
+  transform-origin: top;
+}
+
+.leaf {
+  position: absolute;
+  width: 48px;
+  height: 22px;
+  top: 205px;
+  left: 50%;
+  background: linear-gradient(130deg, #75a779, #17462f 75%);
+  border-radius: 100% 0 100% 0;
+  box-shadow: inset 2px 2px 4px #ffffff30;
+}
+
+.leaf.left {
+  transform: translateX(-85%) rotate(20deg);
+}
+
+.leaf.right {
+  top: 235px;
+  transform: translateX(-5%) rotate(160deg);
+}
+
+.flower:nth-child(1) {
+  left: 50%;
+  top: 15px;
+  --scale: 1.12;
+  --delay: .1s;
+  z-index: 5;
+}
+
+.flower:nth-child(2) {
+  left: 24%;
+  top: 115px;
+  --scale: .78;
+  --delay: .7s;
   z-index: 3;
 }
 
-.vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse, transparent 30%, #050615 100%);
-  z-index: 1;
+.flower:nth-child(3) {
+  left: 76%;
+  top: 115px;
+  --scale: .8;
+  --delay: 1.2s;
+  z-index: 3;
+}
+
+.flower:nth-child(4) {
+  left: 7%;
+  top: 205px;
+  --scale: .58;
+  --delay: 1.7s;
+  z-index: 2;
+}
+
+.flower:nth-child(5) {
+  left: 93%;
+  top: 205px;
+  --scale: .58;
+  --delay: 2.1s;
+  z-index: 2;
+}
+
+.flower:nth-child(6) {
+  left: 38%;
+  top: 225px;
+  --scale: .57;
+  --delay: 2.5s;
+  z-index: 4;
+}
+
+.flower:nth-child(7) {
+  left: 63%;
+  top: 225px;
+  --scale: .57;
+  --delay: 2.9s;
+  z-index: 4;
+}
+
+@keyframes bloom {
+  0% { transform: scale(.05) rotate(-25deg); }
+  65% { transform: scale(1.13) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .letter {
-  position: fixed;
-  bottom: 3%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(92%, 650px);
+  position: relative;
+  z-index: 20;
+  max-width: 620px;
   text-align: center;
-  z-index: 5;
-  pointer-events: none;
+  margin-top: -5px;
+  padding: 20px;
   opacity: 0;
-  transition: opacity 2s ease;
-  text-shadow: 0 0 15px #b77acb, 0 0 30px #653b85;
+  transform: translateY(15px);
+  transition: opacity 2s ease, transform 2s ease;
 }
 
 .letter.visible {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .letter p {
   font-family: 'Great Vibes', cursive;
-  color: #efd5ed;
   font-size: clamp(25px, 4vw, 38px);
-  line-height: 1.35;
-  font-weight: 400;
-  margin: 3px 0;
+  line-height: 1.5;
+  color: #f5d8e8;
+  margin-bottom: 14px;
+  opacity: 0;
   clip-path: inset(0 100% 0 0);
 }
 
@@ -95,30 +261,62 @@ canvas {
 
 .letter.visible p:nth-child(3) {
   animation-delay: 8s;
-}
-
-.letter.visible p:nth-child(3) {
-  color: #f4b8d2;
-  font-size: clamp(33px, 5vw, 47px);
+  color: #f3a8c9;
 }
 
 @keyframes handwriting {
-  from {
+  0% {
+    opacity: 0;
     clip-path: inset(0 100% 0 0);
   }
-  to {
+  10% { opacity: 1; }
+  100% {
+    opacity: 1;
     clip-path: inset(0 0 0 0);
   }
 }
 
-@media (max-height: 700px) {
-  .letter {
-    bottom: 1%;
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffe4a1;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 3px #ffc96c88;
+  animation: float 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from {
+    transform: translate(0, 0);
+    opacity: .2;
+  }
+  to {
+    transform: translate(35px, -75px);
+    opacity: 1;
+  }
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 95px;
+  background: linear-gradient(transparent, #0b1719aa);
+  pointer-events: none;
+}
+
+@media(max-width: 600px) {
+  .garden {
+    transform: scale(.78);
+    transform-origin: center center;
+    margin: -25px 0;
   }
 
-  .letter p {
-    font-size: 24px;
-    line-height: 1.2;
+  .letter {
+    margin-top: -10px;
   }
 }
 </style>
@@ -126,353 +324,150 @@ canvas {
 
 <body>
 
-<div class="background"></div>
-<div class="hint">A LITTLE GARDEN OF LOVE ♡</div>
-<div class="vignette"></div>
+<div class="scene" id="scene">
+  <div class="glow"></div>
+  <div class="garden" id="garden"></div>
+  <div class="ground"></div>
 
-<div class="letter" id="letter">
-  <p>
-    i really feel loved when im around you<br>
-    and i've always appreciate everything<br>
-    that you've done for me.
-  </p>
+  <div class="letter" id="letter">
+    <p>
+      i really feel loved when im<br>
+      around you and i’ve always<br>
+      appreciate everything that<br>
+      you’ve done for me.
+    </p>
 
-  <p>
-    i always know when im with you<br>
-    i feel safe & loved.
-  </p>
+    <p>
+      i always know when im with you<br>
+      i feel safe & loved.
+    </p>
 
-  <p>i always lovee youu ♡</p>
+    <p>i always lovee youu ♡</p>
+  </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
 <script>
-const scene = new THREE.Scene();
+const garden = document.getElementById("garden");
+const scene = document.getElementById("scene");
+const letter = document.getElementById("letter");
 
-const camera = new THREE.PerspectiveCamera(
-  42,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  100
-);
+const colors = [
+  ["#f85c78", "#b70e3d", "#5b0828"],
+  ["#ff8197", "#d52c57", "#760b35"],
+  ["#e75b83", "#a70e42", "#4c0927"],
+  ["#ff9ba7", "#d43d62", "#760c36"],
+  ["#f75c72", "#a80c36", "#4b071e"],
+  ["#ff789c", "#c51b53", "#62092c"],
+  ["#f66a83", "#ad1742", "#510722"]
+];
 
-camera.position.set(0, 0, 10);
+function createRose(index) {
+  const flower = document.createElement("div");
+  flower.className = "flower";
 
-const renderer = new THREE.WebGLRenderer({
-  antialias: true,
-  alpha: true
-});
+  const head = document.createElement("div");
+  head.className = "head";
 
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-document.body.appendChild(renderer.domElement);
+  const stem = document.createElement("div");
+  stem.className = "stem";
 
-const garden = new THREE.Group();
-scene.add(garden);
+  const leaf1 = document.createElement("div");
+  leaf1.className = "leaf left";
 
-// ROSE PARTICLES
+  const leaf2 = document.createElement("div");
+  leaf2.className = "leaf right";
 
-const vertexShader = `
-uniform float uTime;
-uniform float uBloom;
+  const [light, color, dark] = colors[index];
 
-attribute vec3 aClosed;
-attribute float aSize;
-attribute float aShade;
-
-varying float vShade;
-
-void main() {
-  vec3 pos = mix(aClosed, position, uBloom);
-
-  float breathing =
-    sin(uTime * 1.4 + pos.y * 2.0 + pos.x * 3.0) * 0.018;
-
-  float ripple =
-    sin(uTime * 2.0 + pos.x * 7.0) * 0.012;
-
-  pos += normalize(pos + vec3(0.001)) *
-    (breathing + ripple);
-
-  vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-  gl_Position = projectionMatrix * mv;
-
-  gl_PointSize = aSize * (32.0 / -mv.z);
-  vShade = aShade;
-}
-`;
-
-const fragmentShader = `
-varying float vShade;
-
-void main() {
-  vec2 uv = gl_PointCoord - 0.5;
-  float d = length(uv);
-
-  if (d > 0.5) discard;
-
-  float glow = smoothstep(0.5, 0.05, d);
-
-  vec3 dark = vec3(0.20, 0.005, 0.035);
-  vec3 red = vec3(0.78, 0.012, 0.10);
-  vec3 pink = vec3(1.0, 0.22, 0.38);
-
-  vec3 color = mix(dark, red, vShade);
-  color = mix(color, pink, vShade * 0.30);
-
-  gl_FragColor = vec4(color, glow * 0.95);
-}
-`;
-
-const openPositions = [];
-const closedPositions = [];
-const pointSizes = [];
-const shades = [];
-
-function addPoint(open, closed, size, shade) {
-  openPositions.push(open.x, open.y, open.z);
-  closedPositions.push(closed.x, closed.y, closed.z);
-  pointSizes.push(size);
-  shades.push(shade);
-}
-
-// CREATE PETALS
-
-function createPetal(angle, layer) {
-  const length = layer === 0 ? 1.0 :
-                 layer === 1 ? 1.55 : 1.85;
-
-  const width = layer === 0 ? 0.48 :
-                layer === 1 ? 0.62 : 0.72;
-
-  const baseZ = layer === 0 ? 0.32 :
-                layer === 1 ? 0.12 : -0.08;
-
-  for (let i = 0; i < 2100; i++) {
-    const u = Math.random();
-    const v = Math.random();
-
-    const across = (v - 0.5) * 2;
-    const spread = Math.sin(u * Math.PI * 0.88);
-
-    const x = across * width * spread;
-    const y = u * length;
-
-    const curl = Math.sin(u * Math.PI) * 0.25;
-    const cup = -across * across * 0.17;
-
-    const z = baseZ + curl + cup;
-
-    const ca = Math.cos(angle);
-    const sa = Math.sin(angle);
-
-    const open = new THREE.Vector3(
-      x * ca - y * sa,
-      x * sa + y * ca + 0.65,
-      z
-    );
-
-    const closed = new THREE.Vector3(
-      open.x * 0.10,
-      0.55 + u * 0.18,
-      open.z + 0.35
-    );
-
-    addPoint(
-      open,
-      closed,
-      1.0 + Math.random() * 1.5,
-      0.3 + Math.random() * 0.7
-    );
+  // Outer petals
+  for (let i = 0; i < 9; i++) {
+    addPetal(head, i, 9, 64, 45, 68, light, color, dark);
   }
+
+  // Middle petals
+  for (let i = 0; i < 7; i++) {
+    addPetal(head, i, 7, 49, 38, 48, light, color, dark);
+  }
+
+  // Inner petals
+  for (let i = 0; i < 6; i++) {
+    addPetal(head, i, 6, 35, 31, 29, light, color, dark);
+  }
+
+  // Tiny curled centre petals
+  for (let i = 0; i < 4; i++) {
+    addPetal(head, i, 4, 22, 23, 12, "#ffb1aa", color, dark);
+  }
+
+  const center = document.createElement("div");
+  center.className = "center";
+
+  head.appendChild(center);
+  flower.append(stem, leaf1, leaf2, head);
+  garden.appendChild(flower);
 }
 
-// INNER PETALS
-for (let i = 0; i < 5; i++) {
-  createPetal(i * Math.PI * 2 / 5, 0);
+function addPetal(parent, i, count, width, height, distance, light, color, dark) {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+
+  const angle = (360 / count) * i;
+  const tilt = (i % 2 === 0) ? -8 : 8;
+
+  petal.style.setProperty("--w", width + "px");
+  petal.style.setProperty("--h", height + "px");
+  petal.style.setProperty("--angle", angle + "deg");
+  petal.style.setProperty("--tilt", tilt + "deg");
+  petal.style.setProperty("--distance", distance + "px");
+  petal.style.setProperty("--light", light);
+  petal.style.setProperty("--color", color);
+  petal.style.setProperty("--dark", dark);
+
+  parent.appendChild(petal);
 }
 
-// MIDDLE PETALS
+// Create seven roses
 for (let i = 0; i < 7; i++) {
-  createPetal(i * Math.PI * 2 / 7 + 0.3, 1);
+  createRose(i);
 }
 
-// OUTER PETALS
-for (let i = 0; i < 9; i++) {
-  createPetal(i * Math.PI * 2 / 9, 2);
-}
+// Cursor movement
+scene.addEventListener("mousemove", (event) => {
+  const x = (event.clientX / window.innerWidth - .5) * 2;
+  const y = (event.clientY / window.innerHeight - .5) * 2;
 
-// STEM
-for (let i = 0; i < 2600; i++) {
-  const t = Math.random();
-  const y = -3.8 + t * 3.9;
-  const radius = Math.random() * 0.045;
-
-  const x = Math.sin(t * 2.3) * 0.12 +
-    (Math.random() - 0.5) * radius;
-
-  const z = (Math.random() - 0.5) * radius;
-
-  const open = new THREE.Vector3(x, y, z);
-  const closed = new THREE.Vector3(x * 0.2, y, z);
-
-  addPoint(open, closed, 1.0 + Math.random(), 0.16);
-}
-
-// LEAVES
-for (const side of [-1, 1]) {
-  for (let i = 0; i < 900; i++) {
-    const t = Math.random();
-
-    const x = side * t * 1.35;
-    const y = -2.4 + t * 0.8;
-    const z = Math.sin(t * Math.PI) * 0.16;
-
-    const open = new THREE.Vector3(x, y, z);
-    const closed = new THREE.Vector3(x * 0.12, y, z);
-
-    addPoint(open, closed, 1.1, 0.15);
-  }
-}
-
-// GEOMETRY
-
-const geometry = new THREE.BufferGeometry();
-
-geometry.setAttribute(
-  'position',
-  new THREE.Float32BufferAttribute(openPositions, 3)
-);
-
-geometry.setAttribute(
-  'aClosed',
-  new THREE.Float32BufferAttribute(closedPositions, 3)
-);
-
-geometry.setAttribute(
-  'aSize',
-  new THREE.Float32BufferAttribute(pointSizes, 1)
-);
-
-geometry.setAttribute(
-  'aShade',
-  new THREE.Float32BufferAttribute(shades, 1)
-);
-
-const material = new THREE.ShaderMaterial({
-  uniforms: {
-    uTime: { value: 0 },
-    uBloom: { value: 0 }
-  },
-  vertexShader,
-  fragmentShader,
-  transparent: true,
-  depthWrite: false,
-  blending: THREE.AdditiveBlending
+  garden.style.setProperty("--mx", x);
+  garden.style.setProperty("--my", y);
 });
 
-const rose = new THREE.Points(geometry, material);
-garden.add(rose);
+// Touch movement
+scene.addEventListener("touchmove", (event) => {
+  const touch = event.touches[0];
+  const x = (touch.clientX / window.innerWidth - .5) * 2;
+  const y = (touch.clientY / window.innerHeight - .5) * 2;
 
-// GOLDEN PARTICLES
+  garden.style.setProperty("--mx", x);
+  garden.style.setProperty("--my", y);
+}, { passive: true });
 
-const goldGeometry = new THREE.BufferGeometry();
-const goldPositions = [];
+// Golden fireflies
+for (let i = 0; i < 45; i++) {
+  const fly = document.createElement("div");
+  fly.className = "firefly";
 
-for (let i = 0; i < 650; i++) {
-  goldPositions.push(
-    (Math.random() - 0.5) * 11,
-    (Math.random() - 0.5) * 9,
-    (Math.random() - 0.5) * 4
-  );
+  fly.style.left = Math.random() * 100 + "%";
+  fly.style.top = Math.random() * 100 + "%";
+  fly.style.animationDelay = Math.random() * 7 + "s";
+  fly.style.animationDuration = (4 + Math.random() * 6) + "s";
+  fly.style.opacity = Math.random();
+
+  scene.appendChild(fly);
 }
 
-goldGeometry.setAttribute(
-  'position',
-  new THREE.Float32BufferAttribute(goldPositions, 3)
-);
-
-const goldMaterial = new THREE.PointsMaterial({
-  color: 0xd9b66c,
-  size: 0.035,
-  transparent: true,
-  opacity: 0.8,
-  blending: THREE.AdditiveBlending,
-  depthWrite: false
-});
-
-const goldDust = new THREE.Points(goldGeometry, goldMaterial);
-scene.add(goldDust);
-
-// CURSOR MOVEMENT
-
-let targetX = 0;
-let targetY = 0;
-let mouseX = 0;
-let mouseY = 0;
-
-window.addEventListener('pointermove', (e) => {
-  targetX = (e.clientX / window.innerWidth - 0.5) * 0.9;
-  targetY = (e.clientY / window.innerHeight - 0.5) * 0.6;
-});
-
-// ANIMATION
-
-const clock = new THREE.Clock();
-let bloom = 0;
-let letterShown = false;
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  const time = clock.getElapsedTime();
-
-  bloom = Math.min(1, bloom + 0.0022);
-
-  material.uniforms.uTime.value = time;
-  material.uniforms.uBloom.value =
-    THREE.MathUtils.smoothstep(bloom, 0, 1);
-
-  mouseX += (targetX - mouseX) * 0.035;
-  mouseY += (targetY - mouseY) * 0.035;
-
-  garden.rotation.y =
-    mouseX + Math.sin(time * 0.3) * 0.07;
-
-  garden.rotation.x =
-    -mouseY + Math.sin(time * 0.2) * 0.025;
-
-  garden.rotation.z = Math.sin(time * 0.25) * 0.018;
-
-  goldDust.rotation.y = time * 0.025;
-  goldDust.rotation.x = Math.sin(time * 0.15) * 0.05;
-
-  // SHOW LETTER AFTER BLOOM
-
-  if (bloom >= 1 && !letterShown) {
-    letterShown = true;
-
-    setTimeout(() => {
-      document.getElementById('letter')
-        .classList.add('visible');
-    }, 1000);
-  }
-
-  renderer.render(scene, camera);
-}
-
-animate();
-
-// RESIZE
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-});
+// Reveal letter after the roses bloom
+setTimeout(() => {
+  letter.classList.add("visible");
+}, 5500);
 </script>
 
 </body>
