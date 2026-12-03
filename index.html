@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EverRose 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  overflow: hidden;
+  background: #030204;
+  color: white;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+canvas { display: block; }
+
+.message {
+  position: fixed;
+  left: 50%;
+  bottom: 9%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 90%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.message h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 400;
+  color: #f5c4d0;
+  text-shadow: 0 0 18px #c52b58, 0 0 45px #72122e;
+}
+
+.message p {
+  margin-top: 8px;
+  letter-spacing: 5px;
+  font-size: 12px;
+  color: #c6a1a9;
+  text-transform: uppercase;
+}
+
+.hint {
+  position: fixed;
+  top: 28px;
+  width: 100%;
+  text-align: center;
+  color: #80616b;
+  font-size: 12px;
+  letter-spacing: 4px;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+<div class="hint">MOVE YOUR CURSOR · WATCH IT BLOOM</div>
+
+<div class="message">
+  <h1>For you, with love</h1>
+  <p>A little piece of forever</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x030204, 0.045);
+
+const camera = new THREE.PerspectiveCamera(
+  45, window.innerWidth / window.innerHeight, 0.1, 100
+);
+camera.position.set(0, 0.2, 10);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+
+const garden = new THREE.Group();
+scene.add(garden);
+
+// Rose point-cloud shader
+const vertexShader = `
+uniform float uTime;
+uniform float uBloom;
+attribute vec3 aClosed;
+attribute vec3 aOpen;
+attribute float aSize;
+attribute float aShade;
+varying float vShade;
+
+void main() {
+  vec3 pos = mix(aClosed, aOpen, uBloom);
+
+  float wave = sin(uTime * 1.4 + pos.y * 2.0 + pos.x) * 0.025;
+  pos += normalize(pos + vec3(0.001)) * wave;
+
+  vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+  gl_Position = projectionMatrix * mvPosition;
+
+  gl_PointSize = aSize * (30.0 / -mvPosition.z);
+  vShade = aShade;
+}
+`;
+
+const fragmentShader = `
+varying float vShade;
+
+void main() {
+  vec2 uv = gl_PointCoord - 0.5;
+  float d = length(uv);
+
+  if (d > 0.5) discard;
+
+  float glow = smoothstep(0.5, 0.05, d);
+  vec3 darkRed = vec3(0.28, 0.005, 0.035);
+  vec3 roseRed = vec3(0.85, 0.025, 0.12);
+  vec3 pink = vec3(1.0, 0.30, 0.40);
+
+  vec3 color = mix(darkRed, roseRed, vShade);
+  color = mix(color, pink, vShade * 0.25);
+
+  gl_FragColor = vec4(color, glow * 0.95);
+}
+`;
+
+const positions = [];
+const closedPositions = [];
+const sizes = [];
+const shades = [];
+
+function addPoint(open, closed, size, shade) {
+  positions.push(open.x, open.y, open.z);
+  closedPositions.push(closed.x, closed.y, closed.z);
+  sizes.push(size);
+  shades.push(shade);
+}
+
+// Petal surfaces
+function createPetal(layer, index, total) {
+  const angle = (index / total) * Math.PI * 2 + layer * 0.55;
+  const length = 1.15 + layer * 0.32;
+  const width = 0.58 + layer * 0.12;
+  const baseZ = 0.15 - layer * 0.10;
+
+  const count = 1150;
+
+  for (let i = 0; i < count; i++) {
+    const u = Math.random();
+    const v = Math.random();
+
+    const across = (v - 0.5) * 2;
+    const outward = u;
+
+    const curve = Math.sin(u * Math.PI) * 0.22;
+    const x = across * width * Math.sin(u * Math.PI * 0.82);
+    const y = outward * length;
+    const z = baseZ + curve - across * across * 0.12;
+
+    const ca = Math.cos(angle);
+    const sa = Math.sin(angle);
+
+    const open = new THREE.Vector3(
+      x * ca - y * sa,
+      x * sa + y * ca,
+      z
+    );
+
+    const closed = new THREE.Vector3(
+      open.x * 0.12,
+      open.y * 0.12 + 0.25,
+      open.z + 0.8
+    );
+
+    addPoint(open, closed, 1.1 + Math.random() * 1.5,
+      0.35 + Math.random() * 0.65);
+  }
+}
+
+// Inner and outer layers
+createPetal(0, 0, 5);
+createPetal(1, 0, 6);
+createPetal(1, 1, 6);
+createPetal(1, 2, 6);
+createPetal(1, 3, 6);
+createPetal(1, 4, 6);
+createPetal(1, 5, 6);
+
+createPetal(2, 0, 8);
+createPetal(2, 1, 8);
+createPetal(2, 2, 8);
+createPetal(2, 3, 8);
+createPetal(2, 4, 8);
+createPetal(2, 5, 8);
+createPetal(2, 6, 8);
+createPetal(2, 7, 8);
+
+// Stem and leaves as points
+for (let i = 0; i < 1700; i++) {
+  const t = Math.random();
+  const y = -3.6 + t * 3.5;
+  const radius = 0.045 * Math.random();
+  const x = Math.sin(t * 2.0) * 0.12 + radius * (Math.random() - 0.5);
+  const z = radius * (Math.random() - 0.5);
+
+  const open = new THREE.Vector3(x, y, z);
+  const closed = new THREE.Vector3(x * 0.2, y, z);
+
+  addPoint(open, closed, 1.0 + Math.random(), 0.15);
+}
+
+// Leaves
+for (let side of [-1, 1]) {
+  for (let i = 0; i < 600; i++) {
+    const t = Math.random();
+    const x = side * t * 1.2;
+    const y = -2.5 + t * 0.7;
+    const z = Math.sin(t * Math.PI) * 0.15;
+
+    const open = new THREE.Vector3(x, y, z);
+    const closed = new THREE.Vector3(x * 0.15, y, z);
+
+    addPoint(open, closed, 1.2, 0.18);
+  }
+}
+
+const geometry = new THREE.BufferGeometry();
+
+geometry.setAttribute('position',
+  new THREE.Float32BufferAttribute(positions, 3));
+geometry.setAttribute('aOpen',
+  new THREE.Float32BufferAttribute(positions, 3));
+geometry.setAttribute('aClosed',
+  new THREE.Float32BufferAttribute(closedPositions, 3));
+geometry.setAttribute('aSize',
+  new THREE.Float32BufferAttribute(sizes, 1));
+geometry.setAttribute('aShade',
+  new THREE.Float32BufferAttribute(shades, 1));
+
+const roseMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    uTime: { value: 0 },
+    uBloom: { value: 0 }
+  },
+  vertexShader,
+  fragmentShader,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending
+});
+
+const rose = new THREE.Points(geometry, roseMaterial);
+garden.add(rose);
+
+// Golden floating particles
+const goldGeometry = new THREE.BufferGeometry();
+const goldPositions = [];
+
+for (let i = 0; i < 450; i++) {
+  goldPositions.push(
+    (Math.random() - 0.5) * 9,
+    (Math.random() - 0.5) * 9,
+    (Math.random() - 0.5) * 4
+  );
+}
+
+goldGeometry.setAttribute('position',
+  new THREE.Float32BufferAttribute(goldPositions, 3));
+
+const goldMaterial = new THREE.PointsMaterial({
+  color: 0xd8a64d,
+  size: 0.035,
+  transparent: true,
+  opacity: 0.8,
+  blending: THREE.AdditiveBlending
+});
+
+const goldDust = new THREE.Points(goldGeometry, goldMaterial);
+scene.add(goldDust);
+
+// Mouse movement
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+
+window.addEventListener('pointermove', (event) => {
+  targetX = (event.clientX / window.innerWidth - 0.5) * 0.8;
+  targetY = (event.clientY / window.innerHeight - 0.5) * 0.5;
+});
+
+// Animation
+const clock = new THREE.Clock();
+let bloom = 0;
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const time = clock.getElapsedTime();
+
+  bloom = Math.min(1, bloom + 0.0018);
+  roseMaterial.uniforms.uTime.value = time;
+  roseMaterial.uniforms.uBloom.value = bloom;
+
+  mouseX += (targetX - mouseX) * 0.035;
+  mouseY += (targetY - mouseY) * 0.035;
+
+  garden.rotation.y = mouseX + Math.sin(time * 0.3) * 0.08;
+  garden.rotation.x = -mouseY;
+  garden.rotation.z = Math.sin(time * 0.25) * 0.025;
+
+  goldDust.rotation.y = time * 0.025;
+  goldDust.rotation.x = Math.sin(time * 0.15) * 0.08;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
